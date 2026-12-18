@@ -1,0 +1,9 @@
+/target/
+**/target/
+backups-*/
+crates-backup-*/
+icon-backup-*/
+*.app/
+evidence/
+telemetryd.log
+.DS_Store

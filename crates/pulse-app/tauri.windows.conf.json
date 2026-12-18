@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "windows": [
+      {
+        "height": 800,
+        "hiddenTitle": false,
+        "label": "main",
+        "minHeight": 640,
+        "minWidth": 1024,
+        "resizable": true,
+        "title": "Pulse AI",
+        "titleBarStyle": "Visible",
+        "url": "index.html",
+        "width": 1240
+      }
+    ]
+  },
+  "bundle": {
+    "active": true,
+    "icon": ["icons/icon.ico", "icons/icon.png"],
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper"
+      }
+    }
+  }
+}

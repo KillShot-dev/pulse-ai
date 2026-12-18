@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "app": {
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    },
+    "windows": [
+      {
+        "height": 800,
+        "hiddenTitle": true,
+        "label": "main",
+        "minHeight": 640,
+        "minWidth": 1024,
+        "resizable": true,
+        "title": "Pulse AI",
+        "titleBarStyle": "Overlay",
+        "url": "index.html",
+        "width": 1240
+      }
+    ],
+    "withGlobalTauri": true
+  },
+  "build": { "frontendDist": "ui" },
+  "bundle": { "active": false, "icon": ["icons/icon.png", "icons/icon.ico"] },
+  "identifier": "com.metaphasicgroup.pulseai",
+  "productName": "Pulse AI",
+  "version": "1.2.0"
+}

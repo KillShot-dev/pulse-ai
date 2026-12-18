@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pulse AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-drag" data-tauri-drag-region></div>
+    <div class="brand" data-tauri-drag-region>
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2 12 6 12 9 5 13 19 16 12 22 12"></polyline>
+        </svg>
+      </div>
+      <div class="brand-copy">
+        <h1>Pulse AI</h1>
+        <span class="brand-ver" id="brand-ver">v1.2</span>
+      </div>
+    </div>
+
+    <nav id="nav" aria-label="Primary">
+      <div class="nav-group-label">Monitor</div>
+      <button class="nav-item active" data-section="overview">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5"/></svg>
+        <span>Overview</span>
+        <span class="nav-kbd">⌘1</span>
+      </button>
+      <button class="nav-item" data-section="history">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 14 7 9 11 11 17 5"/><line x1="3" y1="17" x2="17" y2="17"/></svg>
+        <span>History</span>
+        <span class="nav-kbd">⌘2</span>
+      </button>
+      <button class="nav-item" data-section="processes">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="12" rx="2"/><line x1="6" y1="8" x2="14" y2="8"/><line x1="6" y1="12" x2="11" y2="12"/></svg>
+        <span>Processes</span>
+        <span class="nav-badge muted-badge" id="nav-proc-count"></span>
+      </button>
+
+      <div class="nav-group-label">Local AI</div>
+      <button class="nav-item" data-section="cockpit">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/></svg>
+        <span>AI Cockpit</span>
+        <span class="nav-badge" id="nav-ai-count"></span>
+      </button>
+      <button class="nav-item" data-section="models">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9"/><path d="M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>
+        <span>Models</span>
+        <span class="nav-kbd">⌘5</span>
+      </button>
+      <button class="nav-item" data-section="fleet">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.2"/><circle cx="4.5" cy="5.5" r="1.5"/><circle cx="15.5" cy="5.5" r="1.5"/><circle cx="10" cy="16.2" r="1.5"/><line x1="8.3" y1="8.6" x2="5.7" y2="6.6"/><line x1="11.7" y1="8.6" x2="14.3" y2="6.6"/><line x1="10" y1="12.2" x2="10" y2="14.7"/></svg>
+        <span>Fleet</span>
+        <span class="nav-badge muted-badge" id="nav-fleet-count"></span>
+      </button>
+
+      <div class="nav-group-label">System</div>
+      <button class="nav-item" data-section="system">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="14" height="5" rx="1.5"/><rect x="3" y="11" width="14" height="5" rx="1.5"/><circle cx="6" cy="6.5" r=".7" fill="currentColor"/><circle cx="6" cy="13.5" r=".7" fill="currentColor"/></svg>
+        <span>System</span>
+        <span class="nav-kbd">⌘7</span>
+      </button>
+      <button class="nav-item" data-section="settings">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.8"/><path d="M10 2.8l.8 2a5.5 5.5 0 0 1 1.6.7l2-.8 1.4 1.4-.8 2c.3.5.5 1 .7 1.6l2 .8v2l-2 .8a5.5 5.5 0 0 1-.7 1.6l.8 2-1.4 1.4-2-.8a5.5 5.5 0 0 1-1.6.7l-.8 2h-2l-.8-2a5.5 5.5 0 0 1-1.6-.7l-2 .8-1.4-1.4.8-2a5.5 5.5 0 0 1-.7-1.6l-2-.8v-2l2-.8a5.5 5.5 0 0 1 .7-1.6l-.8-2L5.6 4.7l2 .8a5.5 5.5 0 0 1 1.6-.7l.8-2z"/></svg>
+        <span>Settings</span>
+        <span class="nav-kbd">⌘8</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button id="btn-cmd-trigger" class="cmd-trigger" type="button">
+        <svg class="nav-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><line x1="13.5" y1="13.5" x2="17" y2="17"/></svg>
+        <span>Command…</span>
+        <kbd id="kbd-palette">⌘K</kbd>
+      </button>
+      <button id="license-chip" class="chip" type="button" title="Manage license in Settings">license: …</button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar" data-tauri-drag-region>
+      <div class="topbar-left" data-tauri-drag-region>
+        <span class="host-name" id="top-host">This Mac</span>
+        <span class="hw-pill" id="top-hw">Detecting hardware…</span>
+      </div>
+      <div class="topbar-right">
+        <span class="status-pill" id="pill-uptime" title="System uptime">up —</span>
+        <span class="status-pill" id="pill-thermal" title="macOS thermal pressure">Thermal: —</span>
+        <span class="status-pill" id="pill-pressure" title="Memory pressure">Memory: —</span>
+        <button class="status-pill interactive" id="pill-ai" type="button" title="Open AI Cockpit">AI: —</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ======================= OVERVIEW ======================= -->
+      <section class="view active" id="view-overview">
+        <div id="insights" class="insights"></div>
+
+        <div class="grid-primary">
+          <section class="card metric-card" id="card-cpu">
+            <div class="card-head">
+              <h2>CPU</h2>
+              <span class="card-sub" id="cpu-load">load —</span>
+            </div>
+            <div class="metric-hero">
+              <div class="big"><span id="cpu-val">—</span><span class="unit">%</span></div>
+              <span class="metric-peak" id="cpu-peak"></span>
+            </div>
+            <div class="spark-wrap">
+              <canvas class="spark" id="cpu-spark"></canvas>
+              <div class="spark-tip hidden" id="cpu-spark-tip"></div>
+            </div>
+            <div class="collecting" data-collecting><img data-src="loaders/pulse-loading.svg" alt="collecting"></div>
+          </section>
+
+          <section class="card metric-card" id="card-gpu">
+            <div class="card-head">
+              <h2>GPU</h2>
+              <span class="power-pill" id="gpu-w">— W</span>
+            </div>
+            <div class="metric-hero">
+              <div class="big"><span id="gpu-val">—</span><span class="unit">%</span></div>
+              <span class="metric-peak" id="gpu-peak"></span>
+            </div>
+            <div class="spark-wrap">
+              <canvas class="spark" id="gpu-spark"></canvas>
+              <div class="spark-tip hidden" id="gpu-spark-tip"></div>
+            </div>
+            <div class="collecting" data-collecting><img data-src="loaders/pulse-loading.svg" alt="collecting"></div>
+          </section>
+
+          <section class="card metric-card" id="card-mem">
+            <div class="card-head">
+              <h2>Memory</h2>
+              <span class="badge-pill" id="mem-pressure-badge">—</span>
+            </div>
+            <div class="metric-hero">
+              <div class="big"><span id="mem-val">—</span><span class="unit">GB</span></div>
+              <span class="card-sub" id="mem-sub">—</span>
+            </div>
+            <div class="seg-bar" id="mem-seg-bar" title="Active · Wired · Compressed">
+              <div class="seg seg-active" id="mem-seg-active"></div>
+              <div class="seg seg-wired" id="mem-seg-wired"></div>
+              <div class="seg seg-comp" id="mem-seg-comp"></div>
+            </div>
+            <div class="mem-legend">
+              <span><i class="dot-active"></i>Act <b id="mem-act-val">—</b></span>
+              <span><i class="dot-wired"></i>Wire <b id="mem-wire-val">—</b></span>
+              <span><i class="dot-comp"></i>Cmp <b id="mem-cmp-val">—</b></span>
+              <span class="swap-tag" id="swap-sub">swap: —</span>
+            </div>
+            <div class="collecting" data-collecting><img data-src="loaders/pulse-loading.svg" alt="collecting"></div>
+          </section>
+
+          <section class="card metric-card" id="card-temp">
+            <div class="card-head">
+              <h2>Thermals &amp; Power</h2>
+              <span class="badge-pill" id="thermal-badge">—</span>
+            </div>
+            <div class="metric-hero">
+              <div class="big"><span id="temp-val">—</span><span class="unit">°C</span></div>
+              <span class="card-sub" id="temp-sub">—</span>
+            </div>
+            <div class="mini-sensors" id="mini-sensors"></div>
+            <div class="power-rails" id="power-rails"></div>
+            <div class="collecting" data-collecting><img data-src="loaders/pulse-loading.svg" alt="collecting"></div>
+          </section>
+        </div>
+
+        <div class="grid-secondary">
+          <section class="card" id="card-net">
+            <div class="card-head">
+              <h2>Network I/O</h2>
+              <span class="card-sub" id="net-iface">—</span>
+            </div>
+            <div class="net-readout">
+              <div class="net-stat">
+                <span class="net-dir rx">↓ Down</span>
+                <strong id="net-rx">—</strong>
+              </div>
+              <div class="net-stat">
+                <span class="net-dir tx">↑ Up</span>
+                <strong id="net-tx">—</strong>
+              </div>
+              <div class="net-totals muted" id="net-totals"></div>
+            </div>
+            <canvas class="spark spark-sm" id="net-spark"></canvas>
+          </section>
+
+          <section class="card" id="card-storage-summary">
+            <div class="card-head">
+              <h2>Storage &amp; Health</h2>
+              <button class="btn ghost small" id="btn-open-storage" type="button">Details →</button>
+            </div>
+            <div id="ov-storage" class="ov-storage"><div class="muted">reading storage…</div></div>
+          </section>
+        </div>
+
+        <div class="grid-secondary">
+          <section class="card" id="card-ai">
+            <div class="card-head">
+              <h2>Local AI Engines</h2>
+              <span class="card-actions">
+                <img id="ai-scan-loader" class="mini-loader" data-src="loaders/pulse-scanning.svg" alt="scanning">
+                <button class="btn ghost small" id="btn-open-cockpit" type="button">Cockpit →</button>
+              </span>
+            </div>
+            <div id="engines" class="engines"><div class="muted">probing engines…</div></div>
+          </section>
+
+          <section class="card" id="card-events">
+            <div class="card-head">
+              <h2>Recent Events</h2>
+              <span class="card-sub">session + persisted history</span>
+            </div>
+            <ul id="events-list" class="events-list"><li class="muted">no events yet</li></ul>
+          </section>
+        </div>
+      </section>
+
+      <!-- ======================= HISTORY & TRENDS ======================= -->
+      <section class="view" id="view-history">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">History &amp; Trends</h2>
+            <p class="view-sub">Tiered SQLite rollups stored locally — hover any chart for exact min, average, and peak readings.</p>
+          </div>
+          <div class="view-controls">
+            <div class="seg-control" id="history-range">
+              <button class="seg-btn active" data-range="1h" type="button">1H</button>
+              <button class="seg-btn" data-range="12h" type="button">12H</button>
+              <button class="seg-btn" data-range="24h" type="button">24H</button>
+              <button class="seg-btn" data-range="7d" type="button">7D</button>
+              <button class="seg-btn" data-range="30d" type="button">30D</button>
+            </div>
+            <span class="card-sub" id="history-meta"></span>
+            <button class="btn small" id="btn-history-refresh" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <div class="history-grid">
+          <section class="card chart-card">
+            <div class="card-head">
+              <h2>CPU Utilisation</h2>
+              <span class="chart-stats" id="hstat-cpu"></span>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="hist-canvas" id="hchart-cpu"></canvas>
+              <div class="chart-tip hidden" id="htip-cpu"></div>
+            </div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="card-head">
+              <h2>GPU Utilisation</h2>
+              <span class="chart-stats" id="hstat-gpu"></span>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="hist-canvas" id="hchart-gpu"></canvas>
+              <div class="chart-tip hidden" id="htip-gpu"></div>
+            </div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="card-head">
+              <h2>Memory Usage</h2>
+              <span class="chart-stats" id="hstat-mem"></span>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="hist-canvas" id="hchart-mem"></canvas>
+              <div class="chart-tip hidden" id="htip-mem"></div>
+            </div>
+          </section>
+
+          <section class="card chart-card">
+            <div class="card-head">
+              <h2>GPU Power (Watts)</h2>
+              <span class="chart-stats" id="hstat-gpuw"></span>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="hist-canvas" id="hchart-gpuw"></canvas>
+              <div class="chart-tip hidden" id="htip-gpuw"></div>
+            </div>
+          </section>
+
+          <section class="card chart-card wide-span">
+            <div class="card-head">
+              <h2>Peak SoC Die Temperature</h2>
+              <span class="chart-stats" id="hstat-temp"></span>
+            </div>
+            <div class="chart-wrap">
+              <canvas class="hist-canvas" id="hchart-temp"></canvas>
+              <div class="chart-tip hidden" id="htip-temp"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ======================= PROCESSES ======================= -->
+      <section class="view" id="view-processes">
+        <div class="proc-layout">
+          <div class="proc-main">
+            <div class="proc-toolbar">
+              <div class="tabs" id="proc-tabs">
+                <button data-tab="all" class="tab active" type="button">All <span class="tab-count" id="count-all"></span></button>
+                <button data-tab="apps" class="tab" type="button">Apps <span class="tab-count" id="count-apps"></span></button>
+                <button data-tab="ai" class="tab" type="button">AI &amp; ML <span class="tab-count" id="count-ai"></span></button>
+                <button data-tab="background" class="tab" type="button">Background <span class="tab-count" id="count-background"></span></button>
+              </div>
+              <div class="proc-controls">
+                <select id="proc-sort" aria-label="Sort processes">
+                  <option value="cpu">Sort: CPU</option>
+                  <option value="mem">Sort: Memory</option>
+                  <option value="name">Sort: Name</option>
+                  <option value="threads">Sort: Threads</option>
+                  <option value="pid">Sort: PID</option>
+                </select>
+                <button id="proc-mode" class="btn small" type="button" title="Toggle Grouped or Flat view">Grouped</button>
+                <input id="proc-search" type="search" placeholder="Search name, pid, or path… (⌘F)" spellcheck="false">
+              </div>
+            </div>
+            <div id="proc-list" class="proc-list"><div class="muted pad">collecting processes…</div></div>
+          </div>
+          <aside class="inspector" id="inspector">
+            <div class="empty-inspector">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"/></svg>
+              <p>Select a process to inspect its code signature, notarization, launch genealogy, live resource usage, and safe-to-quit verdict.</p>
+              <span class="muted">Tip: use ↑ / ↓ arrow keys to step through processes.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ======================= AI COCKPIT ======================= -->
+      <section class="view" id="view-cockpit">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">AI Cockpit</h2>
+            <p class="view-sub">Local inference command center — live loaded models, unified memory footprint, one-click tok/s benchmarking, and instant memory unload.</p>
+          </div>
+          <div class="view-controls">
+            <button id="btn-cockpit-refresh" class="btn small" type="button">Refresh Engines</button>
+          </div>
+        </div>
+
+        <section class="card ai-budget-card" id="ai-budget-card">
+          <div class="card-head">
+            <h2>Unified AI Memory Budget</h2>
+            <span class="card-sub" id="ai-budget-summary">scanning local engines…</span>
+          </div>
+          <div class="bar bar-lg"><div id="ai-budget-bar"></div></div>
+          <div class="ai-budget-foot" id="ai-budget-foot"></div>
+        </section>
+
+        <div id="cockpit" class="cockpit"><div class="muted">probing engines…</div></div>
+      </section>
+
+      <!-- ======================= MODELS ======================= -->
+      <section class="view" id="view-models">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Model Library</h2>
+            <p class="view-sub">Read-only inventory of local LLM weights across Ollama, LM Studio, Hugging Face, MLX, and ~/models.</p>
+          </div>
+          <div class="view-controls">
+            <img id="inv-loader" class="mini-loader hidden" data-src="loaders/pulse-syncing.svg" alt="syncing">
+            <button id="btn-inv-refresh" class="btn small" type="button">Refresh</button>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Storage Breakdown</h2>
+            <span class="card-sub" id="inv-summary">scanning model stores…</span>
+          </div>
+          <div class="seg-bar seg-bar-lg" id="inv-breakdown-bar"></div>
+          <div class="inv-legend" id="inv-legend"></div>
+          <div id="inv-orphan-banner" class="orphan-banner hidden"></div>
+        </section>
+
+        <section class="card">
+          <div class="inv-toolbar">
+            <div class="tabs" id="inv-tabs">
+              <button class="tab active" data-src="all" type="button">All</button>
+              <button class="tab" data-src="ollama" type="button">Ollama</button>
+              <button class="tab" data-src="lmstudio" type="button">LM Studio</button>
+              <button class="tab" data-src="huggingface" type="button">Hugging Face</button>
+              <button class="tab" data-src="mlx" type="button">MLX</button>
+              <button class="tab" data-src="loose-gguf" type="button">GGUF</button>
+            </div>
+            <div class="proc-controls">
+              <select id="inv-sort" aria-label="Sort models">
+                <option value="size-desc">Largest first</option>
+                <option value="size-asc">Smallest first</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              <input id="inv-search" type="search" placeholder="Filter models… (⌘F)" spellcheck="false">
+            </div>
+          </div>
+          <ul id="inv-list" class="inv-list"></ul>
+        </section>
+      </section>
+
+      <!-- ======================= FLEET ======================= -->
+      <section class="view" id="view-fleet">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Fleet</h2>
+            <p class="view-sub">Engines, models, and Macs on your local network as one observatory field. Discovery is read-only Bonjour TXT — no peer connections are ever opened.</p>
+          </div>
+          <div class="view-controls">
+            <button id="btn-fleet-refresh" class="btn small" type="button">Refresh</button>
+          </div>
+        </div>
+        <div class="fleet-layout">
+          <canvas id="fleet-canvas" class="fleet-canvas"></canvas>
+          <aside class="fleet-side" id="fleet-side"></aside>
+        </div>
+      </section>
+
+      <!-- ======================= SYSTEM (STORAGE, SENSORS, STARTUP) ======================= -->
+      <section class="view" id="view-system">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">System &amp; Hardware</h2>
+            <p class="view-sub">Mounted storage volumes, physical disk S.M.A.R.T. health, live SoC die sensors, and launchd startup inventory.</p>
+          </div>
+          <div class="view-controls">
+            <button id="btn-disk-refresh" class="btn small" type="button">Re-check S.M.A.R.T.</button>
+          </div>
+        </div>
+
+        <div class="grid-secondary">
+          <section class="card">
+            <div class="card-head">
+              <h2>Mounted Volumes</h2>
+              <span class="card-sub" id="vol-count"></span>
+            </div>
+            <div id="volumes-list" class="volumes-list"><div class="muted">reading volumes…</div></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Physical Disk Health</h2>
+              <span class="card-sub" id="smart-sub">native diskutil · hourly</span>
+            </div>
+            <div id="smart-list" class="smart-list"><div class="muted">checking disk health…</div></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 id="sensor-matrix-title">SoC Die Thermal Matrix</h2>
+            <span class="card-sub" id="sensor-matrix-meta">IOHID die sensors</span>
+          </div>
+          <div id="sensor-matrix" class="sensor-matrix"><div class="muted">waiting for sensor sample…</div></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <h2 id="startup-title">Startup Items (LaunchAgents &amp; LaunchDaemons)</h2>
+            <span class="card-sub" id="startup-count"></span>
+          </div>
+          <div class="inv-toolbar">
+            <div class="tabs" id="startup-tabs">
+              <button class="tab active" data-source="all" type="button">All</button>
+              <button class="tab" data-source="User LaunchAgent" type="button">User Agents</button>
+              <button class="tab" data-source="System LaunchAgent" type="button">System Agents</button>
+              <button class="tab" data-source="System LaunchDaemon" type="button">System Daemons</button>
+            </div>
+            <input id="startup-search" type="search" placeholder="Search label or program… (⌘F)" spellcheck="false">
+          </div>
+          <div class="table-scroll">
+            <table class="startup-table">
+              <thead><tr><th>Label</th><th>Program</th><th>Source</th><th>At Load</th><th>State</th><th></th></tr></thead>
+              <tbody id="startup-body"><tr><td colspan="6" class="muted">Reading startup items…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="trust-strip">
+            <div class="trust-title">Read-only by design</div>
+            <p id="startup-trust-copy">Pulse reads plists from <code>~/Library/LaunchAgents</code>, <code>/Library/LaunchAgents</code>, and <code>/Library/LaunchDaemons</code> without requesting root privileges or installing a privileged helper. Click Reveal to inspect any plist in Finder.</p>
+          </div>
+        </section>
+      </section>
+
+      <!-- ======================= SETTINGS ======================= -->
+      <section class="view" id="view-settings">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Settings</h2>
+            <p class="view-sub">Appearance, live surfaces, sampling cadence, local alerts, licensing, and privacy.</p>
+          </div>
+          <div class="view-controls">
+            <button id="btn-export-diag" class="btn small" type="button">Copy Diagnostics JSON</button>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <section class="card">
+            <div class="card-head"><h2>Appearance &amp; Surfaces</h2></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Theme</div>
+                <div class="muted">Follow macOS, or lock Obsidian Dark / Porcelain Light.</div>
+              </div>
+              <div class="seg-control" id="set-appearance-seg">
+                <button class="seg-btn" data-val="system" type="button">System</button>
+                <button class="seg-btn" data-val="light" type="button">Light</button>
+                <button class="seg-btn" data-val="dark" type="button">Dark</button>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title" id="live-icon-title">Live Dock Icon</div>
+                <div class="muted" id="live-icon-desc">Draws live CPU/GPU arcs, waveform, Memory bar, and AI status directly onto the macOS Dock tile.</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="set-dock"><span class="switch-track"></span></label>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Sampling Cadence</h2></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Refresh Rate</div>
+                <div class="muted">Slower sampling saves battery; hidden windows automatically throttle to 0.2 Hz.</div>
+              </div>
+              <div class="seg-control" id="set-sampling-seg">
+                <button class="seg-btn" data-val="1" type="button">1s</button>
+                <button class="seg-btn" data-val="2" type="button">2s</button>
+                <button class="seg-btn" data-val="5" type="button">5s</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Local Alerts</h2><span class="card-sub">macOS Notification Center</span></div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-title">Memory Pressure Warning</div>
+                <div class="muted">Notify when macOS memory pressure leaves Normal (10-min cooldown).</div>
+              </div>
+              <label class="switch"><input type="checkbox" id="set-pressure"><span class="switch-track"></span></label>
+            </div>
+            <label class="row-label slider-row">Sustained CPU alert at <strong id="threshold-val">90%</strong>
+              <input type="range" id="set-threshold" min="0.5" max="1" step="0.05" value="0.9">
+            </label>
+            <div id="threshold-pending" class="pending hidden">
+              <p id="threshold-pending-text"></p>
+              <div class="row-buttons">
+                <button class="btn accent" id="btn-threshold-apply" type="button">Apply Change</button>
+                <button class="btn" id="btn-threshold-discard" type="button">Discard</button>
+              </div>
+            </div>
+            <p class="muted small-copy">Fires after 30 seconds sustained above threshold, naming the top culprit. S.M.A.R.T. failing disks also alert automatically.</p>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>License</h2><span class="card-sub" id="license-sub">Offline Ed25519 verification</span></div>
+            <div id="license-state" class="license-state">checking license…</div>
+            <div class="license-form" id="license-form">
+              <input id="serial-input" type="text" placeholder="PU-…" spellcheck="false" autocomplete="off">
+              <button id="btn-activate" class="btn accent" type="button">Activate</button>
+              <img id="license-loader" class="mini-loader hidden" data-src="loaders/pulse-encrypting.svg" alt="verifying">
+              <button id="btn-deactivate" class="btn hidden" type="button">Deactivate</button>
+            </div>
+            <div id="license-msg" class="muted"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Change Journal</h2><span class="card-sub">with safe undo</span></div>
+            <div id="journal-list" class="journal-list"></div>
+            <div id="journal-note" class="muted"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-head"><h2>Privacy &amp; About</h2></div>
+            <p class="muted small-copy"><strong>Sees:</strong> readable process stats, loopback local AI APIs, on-disk model sizes, native disk S.M.A.R.T. status, and read-only LAN Bonjour summaries.</p>
+            <p class="muted small-copy"><strong>Never:</strong> zero telemetry, zero analytics, zero cloud phone-home, zero keystrokes, zero file contents. Strict CSP enforced.</p>
+            <div class="about-rows">
+              <div><span>Version</span><span id="about-version">1.2.0</span></div>
+              <div><span>Publisher</span><span>metaPhasic Group</span></div>
+              <div><span>Support</span><span>support@metaphasic.net</span></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- ======================= ⌘K PALETTE ======================= -->
+<div id="palette-backdrop" class="palette-backdrop hidden" role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="palette">
+    <div class="palette-input-wrap">
+      <svg class="palette-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><line x1="13.5" y1="13.5" x2="17" y2="17"/></svg>
+      <input id="palette-input" type="text" placeholder="Jump to a view, run an action, or inspect a process…" spellcheck="false" autocomplete="off">
+      <kbd>ESC</kbd>
+    </div>
+    <ul id="palette-list" class="palette-list"></ul>
+  </div>
+</div>
+
+<!-- ======================= CONFIRM MODAL ======================= -->
+<div id="modal-backdrop" class="palette-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modal-title"></h3>
+    <p id="modal-body"></p>
+    <div class="row-buttons end">
+      <button class="btn" id="modal-cancel" type="button">Cancel</button>
+      <button class="btn danger" id="modal-confirm" type="button">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+<script src="main.js"></script>
+</body>
+</html>

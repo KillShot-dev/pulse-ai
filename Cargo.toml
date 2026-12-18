@@ -1,0 +1,8 @@
+[workspace]
+members = ["crates/pulse-telemetry", "crates/pulse-telemetryd", "crates/pulse-ai", "crates/pulse-licensing", "crates/pulse-processes", "crates/pulse-app"]
+resolver = "2"
+
+[profile.release]
+# Keep release builds lean; the CPU gate is measured on this.
+lto = "thin"
+debug = false

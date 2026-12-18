@@ -1,0 +1,47 @@
+name: Build Pulse AI Windows Store (MSIX)
+
+on:
+  workflow_dispatch:
+    inputs:
+      identity_name:
+        description: "Partner Center Identity Name (optional)"
+        required: false
+        default: "metaPhasicGroup.PulseAI"
+      publisher:
+        description: "Partner Center Publisher DN (optional)"
+        required: false
+        default: "CN=metaPhasic Group Corporation"
+
+jobs:
+  build-windows-msix:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust MSVC toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Cargo dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Build, test, and package MSIX
+        shell: pwsh
+        run: |
+          .\packaging\windows\build-msix.ps1 `
+            -IdentityName "${{ inputs.identity_name }}" `
+            -Publisher "${{ inputs.publisher }}"
+
+      - name: Upload Microsoft Store MSIX artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PulseAI-Windows-Store-MSIX
+          path: target/msix/*.msix
